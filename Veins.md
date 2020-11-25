@@ -2,11 +2,9 @@
 
 有了对SUMO和OMNet++的基础了解，接下来主要学习使用Veins。
 
-## Why Veins
+## VANETs
 
-首先要知道为什么要用Veins，也就是Veins的作用
-
-Veins主要是对车联网中RSU(Roadside Unit)相关内容进行仿真。简单来说就是车辆之间可以通过RSU传递消息，分享路况，比如遇到车祸，后车及时刹车。
+使用Veins需要对车联网有一定了解
 
 [车联网介绍1](https://zhuanlan.zhihu.com/p/51408781)
 
@@ -14,13 +12,33 @@ Veins主要是对车联网中RSU(Roadside Unit)相关内容进行仿真。简单
 
 [DSRC](https://zhuanlan.zhihu.com/p/41335421)
 
+[Collision-Avoidance-in-VANETs](https://www.cise.ufl.edu/~helmy/cis6930-12/Collision-Avoidance-in-VANETs-Grp5-TopicPresentation.ppt)
+
+在纯V2V网络中，由于通信距离有限(离车300米范围内)，路广车少的地方难以有效果；并且要实现长距离的通信必须实现车车之间的多跳路由。参见[Collision-Avoidance-in-VANETs](https://www.cise.ufl.edu/~helmy/cis6930-12/Collision-Avoidance-in-VANETs-Grp5-TopicPresentation.ppt)第2页
+
+而在V2V和V2R的混合网络中，有RSU(Roadside Unit)的帮助，车车之间可以实现长距离通信。工作模式为：(事故)车辆同时发送warning message给范围内其他车辆以及RSU，如果其他车辆先收到来自事故车辆的warning message而不是来自RSU的，则将该message发送范围内的RSU转发。换句话说，RSU的覆盖范围不是100%，所以没有覆盖的区域由V2V传递信息。参见[Collision-Avoidance-in-VANETs](https://www.cise.ufl.edu/~helmy/cis6930-12/Collision-Avoidance-in-VANETs-Grp5-TopicPresentation.ppt)第33页
+
+## Why Veins
+
+Veins用于V2V的仿真，并且由于Veins也提供RSU的框架，Veins也用V2R的仿真。可以说Veins侧重V2V/V2R hybrid。
+
 ## Learn From The Example
 
 对Veins内置例子进行深入理解，[参考](https://blog.csdn.net/xiaoxiao123jun/article/details/79406654)
 
+### Run the simulation
+
+开始仿真后，可以发现小车源源不断的从地图右下角某处生成并沿固定路线行进。某一时刻突然停顿并出现很多蓝线，蓝线代表消息传输；同时有一辆小车变成红色，红色代表改小车已经十秒钟没有移动了，即堵塞了；然后随着蓝线上的蓝色圆形移动，逐渐有小车变成绿色，蓝色圆形为消息，绿色小车为收到消息。
+
+随着蓝线不断的生成，消息不断传输。如果仔细观察右上角的时间，消息传输的过程只持续了几毫秒。然后所有小车短暂的移动了，紧接着又开始传输信息。这是因为`src/veins/modules/application/traci/TraCIDemo11p.cc`定义了`小车收到消息后大约两秒将此消息转发给其他小车`，也就是V2V消息多跳传播。
+
+随着以上过程不管重复，越来越多小车变绿，但仍有些小车是白色，是因为V2V传播消息无法穿透建筑，所以被建筑挡住的小车无法收到消息。不过随着多跳传播的深入，白色小车也收到消息。
+
+默认的RSU只有转发转发信息的功能
+
 ### Files
 
-首先了解examples文件夹内各个文件的作用。
+接下来了解examples文件夹内各个文件的作用。
 
 - antenna.xml 车辆天线配置，可以不修改
 - config.xml 物理层无线电传播相关参数，可以不修改
@@ -74,17 +92,16 @@ Q&A中提到可以生成NED文档来查看模块及用法，但是实际过程�
 
 这个是与`sumo-launchd.py`脚本交互的类，实现与SUMO通信。主要是对小车的仿真。主要的的函数实现在`src/veins/modules/mobility/traci/TraCICommandInterface.cc`文件内；与SUMO交互的接口函数在同目录下的`TraCIConnection.cc`内。
 
-> Example中小车是源源不断的生成。具体逻辑还待研究
+> 如果想要小车实现与Example一致的源源不断生成的效果，在`netedit`中添加`vehicles`时需要选择`flow`。
 
 ##### Obstacles
 
 ObstacleControl即障碍的控制类。障碍会阻碍信号传播，均为多边形(polygon)。相关类文件在`src/veins/modules/obstacle/`内，障碍的位置通过前文提到的`erlangen.poly.xml`定义。
 
-但是不懂为什么这样设定
 
-```
-Transmissions that cross one of the polygon's lines will have their receive power set to zero.
-```
+`Transmissions that cross one of the polygon's lines will have their receive power set to zero.`解释了为什么前文运行例子的时候有些小车没有及时收到信息。
+
+> Obstacles就是建筑，因此需要`.pol.xml`。
 
 ##### Node (Car)
 
@@ -123,11 +140,20 @@ Car有三个模块分别是
 
 修改道路等文件，可以手动创建xml文件，[参考连接](https://blog.csdn.net/PERSEUS_/article/details/103254916)
 
-也可以导入真实地图快速获取xml文件，参看之前的SUMO教程。注意，`.rou.xml`文件需要手动通过netedit生成；`.sumocfg`也需要根据`erlangen.rou.xml`修改。
+导入真实地图更为常用，可以快速获取xml文件，参看之前的SUMO教程。注意，`.rou.xml`文件需要手动通过netedit生成；`.sumocfg`也需要参考`erlangen.sumo.cfg`编写。
+
+> 记得修改`omnetpp.ini`中的启动文件
+
+#### Hints
+
+研究了数个小时总算研究清楚了，记录以下要点
+
+- 地图中的左上角(也就是`world`等模块的位置)对应netedit打开时的左上角。而地图的显示范围由`omnetpp.ini`中的`playgroundSize`来定义，因此如果真实地图范围太大而路线离左上角太远，需要手动调整`playgroundSize`(增大)。
+- 必须把`.pol.xml`中的`additional`标签手动调整为`shapes`才可以正确显示建筑，参考例子中`erlangen.pol.xml`。
+- 例子提供的`config.xml`定义了最基础的`Obstacles`模块，只支持`building`这个类型的障碍。因此要么修改`config.xml`使其支持`OSMWebWizard`自动生成的`.pol.xml`中的各种建筑类型，要么手动把所有建筑(`poly`标签)修改为`building`。
+- 如果真实地图太大，建筑过多，TraCI连接会中断，无法仿真，因此尽量避免过大的地图范围，或者在`.pol.xml`中手动删掉不重要区域的建筑。
+- 及时建筑数量不多，有些建筑因未知因素也无法导入，需要排查删除。
 
 ### Appl - Cars
 
 TBD
-
-
-
