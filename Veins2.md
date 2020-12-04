@@ -36,7 +36,7 @@ ReportMessage继承了BaseFrame1609_4并包含两个属性分别是`Coord`类型
 
 打开`TraCIDemo11p.ned`可知其继承自`DemoBaseApplLayer`，显然后者也是一个简易实现的应用层。
 
-> 应用层的介绍可以参考[]()
+> 应用层的介绍可以参考[Verins-Appl](https://github.com/SpereShelde/Veins/wiki/Veins-Appl)
 
 打开`TraCIDemo11p.h`可知其只实现了`onWSM`，`onWSA`，`handleSelfMsg`，`handlePositionUpdate`四个函数。前两个是小车分别收到`WSM`(WAVE Short Message)和`WSA`(WAVE Service Advertisment)消息时作出的处理。
 
