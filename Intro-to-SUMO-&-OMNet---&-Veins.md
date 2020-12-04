@@ -6,23 +6,23 @@
 
 [官网](https://www.eclipse.org/sumo)
 
-SUMO(Simulation of Urban MObility) 用于对交通系统建模，包括道路，车辆，公共交通，行人等等；也就是构建道路系统。
+SUMO(Simulation of Urban MObility) 用于对交通系统建模，包括道路，车辆，公共交通，行人等等；也就是构建道路系统。SUMO本身可以进行仿真，主要针对交通流量，但是不能有车联网信息交流。
 
 ## OMNet++
 
 [官网](https://omnetpp.org)
 
-OMNNet++是一个基于C++的仿真库/框架。同时，OMNet++提供基于Eclipse的IDE和图形化运行环境，并支持其他工具。OMNNet++本身不是仿真器，但是被广泛用作仿真平台，比如Veins。
+OMNNet++是一个基于C++的仿真库/框架。同时，OMNet++提供基于Eclipse的IDE和图形化运行环境，并支持其他工具，因此被广泛用作仿真平台。OMNet++主攻信息传递，比如网络数据包等。
 
 ## Veins
 
 [官网](https://veins.car2x.org)
 
-Veins是基于OMNet++的仿真框架，同时需要于SUMO通信，后者主要提供道路和车辆的仿真。
+Veins是基于OMNet++的仿真框架，给使用者一个预制的无线通信模板(基于802.11p)对车联网进行仿真。同时由于需要对车流进行仿真，因此需要于SUMO通信，来传输车流和建筑相关的仿真数据。
 
 ## Relations
 
-三者关系如图所示。Veins是主体，通过操作预制的`sumo-launchd.py`Python脚本与SUMO通信：本质上SUMO作为服务器通过TraCI提供TCP通信API，而Veins作为客户端，操作Python脚本与SUMO通信。通信的具体内容通过后面的学习会知道是对车辆的仿真，Veins创建的车辆实例会通过TraCI发送到SUMO仿真后回传显示。
+三者关系如图所示。Veins是主体，通过操作预制的`sumo-launchd.py`Python脚本与SUMO通信：本质上SUMO作为服务器通过TraCI提供TCP通信API，而Veins作为客户端，操作Python脚本与SUMO通信。Veins通过OMNet++创建的车辆实例会不断通过TraCI由SUMO仿真后回传显示。
 
 ![Relations](https://veins.car2x.org/documentation/veins-arch.png)
 
@@ -104,7 +104,6 @@ TBD
 ## On MacOS
 
 TBD
-
 
 
 
