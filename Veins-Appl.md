@@ -2,7 +2,7 @@
 
 打开`src/veins/modules/application/traci`可知Veins的example为提供了两个应用层实现，分别是`TraCIDemo11p`和`TraCIDemoRSU11p`，查看这两个文件可知他们又同时继承自`src/veins/modules/application/ieee80211p/DemoBaseApplLayer`。逐步网上查看，可知如下关系。
 
-![]()
+![关系图](https://blog.zifan.wang/zh/img/blog/Veins/appl.png)
 
 从上往下依次分析
 
