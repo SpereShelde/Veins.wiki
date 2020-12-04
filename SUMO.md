@@ -1,8 +1,10 @@
 # Intro to SUMO
 
-学习Veins需要从学习SUMO开始
+学习Veins之前需要先了解了解SUMO
 
 ## sumo & sumo-gui & netedit
+
+SUMO可以分为三块
 
 - sumo即SUMO主体，负责仿真
 - sumo-gui即sumo的图形界面，功能与其一致
@@ -44,8 +46,9 @@
 	- Crossing Mode 编辑人行道
 - Demand Mode 车辆及路线相关模式
 	- Route Mode 管理路线
-		- 
 	- Vehicle Mode 管理车辆行进路线
+		- 和Route Mode的关系是，先在Route Mode下添加可能要用到的路线，然后在Vehicle Mode下分配路线
+		- 路线有多种，之后讲到的Veins偏向使用"flow"类型来添加源源不断生成的小车，生成数量可以调整
 	- Vehicle Type Mode 管理车辆类型
 	- Stop Mode 管理停车线
 	- Person ... 管理行人
