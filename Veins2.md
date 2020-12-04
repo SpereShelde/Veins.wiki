@@ -194,3 +194,9 @@ void DemoBaseApplLayer::populateWSM(BaseFrame1609_4* wsm, LAddress::L2Type rcvId
 [feature/report-message](https://github.com/SpereShelde/Veins/tree/feature/report-message)
 
 其中`src`目下为Version One; `src1`为`Version Two`
+
+# Note
+
+问为什么每次都要`scheduleAt`而不是直接`sendDown`？
+
+一方面是可以实现Timer，另一方面是避免信道冲突，造成信号无法被接收，通过`scheduleAt`设置随机延时可以有效避免，但也不是一定避免，之后会介绍解决办法。
