@@ -185,9 +185,12 @@ void DemoBaseApplLayer::populateWSM(BaseFrame1609_4* wsm, LAddress::L2Type rcvId
 }
 ```
 
-其他有些不太重要的地方可以参考github代码
-
 # Version Two
 
 主要的修改思路与Version One类似，RSU中设置Timer不断发送轮训消息，小车收到后回传给RSU。如果不想将发送和回传的消息分开，可以都使用`ReportMessage`，但是需要设置一个类似于消息类型的变量。不然小车收到其他小车发送的回传`ReportMessage`后也会‘回传’，造成混乱。
 
+# Code Repo
+
+[feature/report-message](https://github.com/SpereShelde/Veins/tree/feature/report-message)
+
+其中`src`目下为Version One; `src1`为`Version Two`
