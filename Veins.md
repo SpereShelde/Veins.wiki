@@ -16,19 +16,19 @@
 
 在纯V2V网络中，由于通信距离有限(离车300米范围内)，路广车少的地方难以有效果；并且要实现长距离的通信必须实现车车之间的多跳路由。参见[Collision-Avoidance-in-VANETs](https://www.cise.ufl.edu/~helmy/cis6930-12/Collision-Avoidance-in-VANETs-Grp5-TopicPresentation.ppt)第2页
 
-而在V2V和V2R的混合网络中，有RSU(Roadside Unit)的帮助，车车之间可以实现长距离通信。工作模式为：(事故)车辆同时发送warning message给范围内其他车辆以及RSU，如果其他车辆先收到来自事故车辆的warning message而不是来自RSU的，则将该message发送范围内的RSU转发。换句话说，RSU的覆盖范围不是100%，所以没有覆盖的区域由V2V传递信息。参见[Collision-Avoidance-in-VANETs](https://www.cise.ufl.edu/~helmy/cis6930-12/Collision-Avoidance-in-VANETs-Grp5-TopicPresentation.ppt)第33页
+而在V2V和V2I的混合网络中，有RSU(Roadside Unit)的帮助，车车之间可以实现长距离通信。工作模式为：(事故)车辆同时发送warning message给范围内其他车辆以及RSU，如果其他车辆先收到来自事故车辆的warning message而不是来自RSU的，则将该message发送范围内的RSU转发。换句话说，RSU的覆盖范围不是100%，所以没有覆盖的区域由V2V传递信息。参见[Collision-Avoidance-in-VANETs](https://www.cise.ufl.edu/~helmy/cis6930-12/Collision-Avoidance-in-VANETs-Grp5-TopicPresentation.ppt)第33页
 
 ## Why Veins
 
-Veins用于V2V的仿真，并且由于Veins也提供RSU的框架，Veins也用V2R的仿真。可以说Veins侧重V2V/V2R hybrid。
+Veins用于V2V的仿真，并且由于Veins也提供RSU的框架，Veins也用V2I的仿真。可以说Veins侧重V2V/V2I hybrid。
 
 ## Learn From The Example
 
-对Veins内置例子进行深入理解，[参考](https://blog.csdn.net/xiaoxiao123jun/article/details/79406654)
+对Veins内置例子进行深入理解
 
 ### Run the simulation
 
-开始仿真后，可以发现小车源源不断的从地图右下角某处生成并沿固定路线行进。某一时刻突然停顿并出现很多蓝线，蓝线代表消息传输；同时有一辆小车变成红色，红色代表改小车已经十秒钟没有移动了，即堵塞了；然后随着蓝线上的蓝色圆形移动，逐渐有小车变成绿色，蓝色圆形为消息，绿色小车为收到消息。
+开始仿真后，可以发现小车源源不断的从地图右下角某处生成并沿固定路线行进。某一时刻突然停顿并出现很多蓝线，蓝线代表消息传输；同时有一辆小车变成红色，红色代表改小车已经十秒钟没有移动了，即堵塞了；然后随着蓝线上的蓝色圆形移动，逐渐有小车变成绿色，蓝色圆形为消息，绿色小车为收到消息(准确说是确认)。
 
 随着蓝线不断的生成，消息不断传输。如果仔细观察右上角的时间，消息传输的过程只持续了几毫秒。然后所有小车短暂的移动了，紧接着又开始传输信息。这是因为`src/veins/modules/application/traci/TraCIDemo11p.cc`定义了`小车收到消息后大约两秒将此消息转发给其他小车`，也就是V2V消息多跳传播。
 
@@ -66,7 +66,7 @@ Veins用于V2V的仿真，并且由于Veins也提供RSU的框架，Veins也用V2
 
 ### Dig into Files
 
-Q&A中提到可以生成NED文档来查看模块及用法，但是实际过程中会出错。不过文档本质就是注释和函数名，直接查看文件效果一样。定义功能的cpp文件直接看`.h`即可了解接口。
+[Veins的Q&A](https://veins.car2x.org/documentation/faq/)中提到可以生成NED文档来查看模块及用法，但是实际过程中会出错。不过文档本质就是注释和函数名，直接查看文件效果一样。定义功能的cpp文件直接看`.h`即可了解接口。
 
 从`RSUExampleScenario.ned`开始逐级往上，读懂代码并了解其用法。
 
@@ -146,9 +146,9 @@ Car有三个模块分别是
 
 #### Hints
 
-研究了数个小时总算研究清楚了，记录以下要点
+记录以下要点
 
-- 地图中的左上角(也就是`world`等模块的位置)对应netedit打开时的左上角。而地图的显示范围由`omnetpp.ini`中的`playgroundSize`来定义，因此如果真实地图范围太大而路线离左上角太远，需要手动调整`playgroundSize`(增大)。
+- 地图中的左上角(也就是`world`等模块的位置)对应netedit打开时的左上角。而地图的显示范围由`omnetpp.ini`中的`playgroundSize`来定义，因此如果真实地图范围太大而路线离左上角太远，需要手动调整`playgroundSize`(增大)。小车的生成位置必须在playgraound内。
 - 必须把`.pol.xml`中的`additional`标签手动调整为`shapes`才可以正确显示建筑，参考例子中`erlangen.pol.xml`。
 - 例子提供的`config.xml`定义了最基础的`Obstacles`模块，只支持`building`这个类型的障碍。因此要么修改`config.xml`使其支持`OSMWebWizard`自动生成的`.pol.xml`中的各种建筑类型，要么手动把所有建筑(`poly`标签)修改为`building`。
 - 如果真实地图太大，建筑过多，TraCI连接会中断，无法仿真，因此尽量避免过大的地图范围，或者在`.pol.xml`中手动删掉不重要区域的建筑。
@@ -157,3 +157,5 @@ Car有三个模块分别是
 ### Appl - Cars
 
 TBD
+
+
