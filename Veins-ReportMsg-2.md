@@ -1,15 +1,3 @@
----
-title: Veins教程08 - Veins魔改应用层2
-date: 2020-12-07 21:00:00
-categories: Veins
-tags: 
-	- Veins
-	- OMNet++
-	- 教程
-widgets: null
-excerpt: 这篇教程优化Report Message。基于"Version 2"，即以RSU为主控，轮询小车的模式。效果图在最后。
----
-
 这篇教程优化Report Message。基于"Version 2"，即以RSU为主控，轮询小车的模式。效果图在最后。
 
 # Real Map
