@@ -6,4 +6,5 @@
 1. [Veins-Appl](https://github.com/SpereShelde/Veins/wiki/Veins-Appl)
 1. [Veins-ReportMsg](https://github.com/SpereShelde/Veins/wiki/Veins-ReportMsg)
 1. [Veins-ReportMsg2](https://github.com/SpereShelde/Veins/wiki/Veins-ReportMsg-2)
+1. [Veins-Color](https://github.com/SpereShelde/Veins/wiki/Veins-Color)
 
